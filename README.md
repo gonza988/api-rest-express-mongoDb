@@ -54,13 +54,109 @@ El middleware authorizeRoles(...) responde 401 si no hay usuario autenticado y 4
 POST /api/sessions/logout elimina la cookie.
 
 # Endpoints
+## 📌 Endpoints
 
-Prefijo base: /api
+### Usuarios
 
+**Ruta base:** `/api/usuarios`
 
-Sesiones
+| Método | Endpoint         | Descripción                  |
+| ------ | ---------------- | ---------------------------- |
+| POST   | `/api/usuarios`      | Crear un nuevo usuario       |
+| GET    | `/api/usuarios`      | Obtener todos los usuarios   |
+| GET    | `/api/usuarios/:id`  | Obtener un usuario por ID    |
+| PUT    | `/api/usuarios/:id`  | Actualizar un usuario por ID |
+| DELETE | `/api/usuarios/:id`  | Eliminar un usuario por ID   |
 
-POST	/api/sessions/register	Registrar usuario	No
-POST	/api/sessions/login	Login (genera JWT + cookie)	No
-GET	/api/sessions/current	Usuario autenticado actual	user, organizer, admin
-POST	/api/sessions/logout	Cerrar sesión	No
+---
+
+#### Crear un usuario
+
+`POST /api/usuarios`
+
+**Body (JSON):**
+
+```json
+{
+  "nombre": "Juan Pérez",
+  "email": "juan@example.com",
+  "password": "123456"
+}
+```
+
+**Respuesta exitosa:** `201 Created`
+
+---
+
+#### Obtener todos los usuarios
+
+`GET /api/usuarios`
+
+**Respuesta exitosa:** `200 OK`
+
+```json
+[
+  {
+    "id": 1,
+    "nombre": "Juan Pérez",
+    "email": "juan@example.com"
+  }
+]
+```
+
+---
+
+#### Obtener un usuario por ID
+
+`GET /api/usuarios/:id`
+
+**Parámetros de ruta:**
+
+| Parámetro | Tipo   | Descripción          |
+| --------- | ------ | -------------------- |
+| `id`      | string | ID único del usuario |
+
+**Respuesta exitosa:** `200 OK`
+
+**Error:** `404 Not Found` si el usuario no existe.
+
+---
+
+#### Actualizar un usuario
+
+`PUT /api/usuarios/:id`
+
+**Parámetros de ruta:**
+
+| Parámetro | Tipo   | Descripción          |
+| --------- | ------ | -------------------- |
+| `id`      | string | ID único del usuario |
+
+**Body (JSON):**
+
+```json
+{
+  "nombre": "Juan Actualizado",
+  "email": "nuevo@example.com"
+}
+```
+
+**Respuesta exitosa:** `200 OK`
+
+**Error:** `404 Not Found` si el usuario no existe.
+
+---
+
+#### Eliminar un usuario
+
+`DELETE /api/usuarios/:id`
+
+**Parámetros de ruta:**
+
+| Parámetro | Tipo   | Descripción          |
+| --------- | ------ | -------------------- |
+| `id`      | string | ID único del usuario |
+
+**Respuesta exitosa:** `200 OK`
+
+**Error:** `404 Not Found` si el usuario no existe.
