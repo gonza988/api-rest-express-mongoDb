@@ -2,7 +2,7 @@ const Usuario =require("../models/usuario.models");
 
 exports.crearUsuario = async (req,res)=>{
 try{
-    const nuevoUsuario = new Usuario.create(req.body);
+    const nuevoUsuario = await Usuario.create(req.body);
     res.status(201).json(nuevoUsuario);
 }catch(error){
     res.status(400).json({message: error.message});

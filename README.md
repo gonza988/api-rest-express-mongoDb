@@ -9,10 +9,8 @@ Para poner en funcionamiento esta aplicacion debemos poner en funcionamiento pri
 
 Node.js + express4 (esModules) servidor y API rest
 MongoDB + Mongoose	Base de datos y modelado
-jsonwebtoken (JWT)	Autenticación
 passport (passport-local, passport-custom)	Estrategias de autenticación
 cookie-parser	Cookies httpOnly
-nodemailer	Emails de confirmación de reserva
 dotenv	Variables de entorno
 cors, helmet, morgan	Seguridad y loggin
 nodemon	Recarga en desarrollo
@@ -27,7 +25,6 @@ JWT_EXPIRES_IN	Expiración del token (por defecto 1h)
 MAIL_HOST	Host SMTP	
 MAIL_PORT	Puerto SMTP (por defecto 587)	
 MAIL_USER	Cuenta remitente	
-MAIL_PASS	Contraseña o app password	
 MAIL_FROM	Remitente que se muestra
 
 # Estructura del proyecto
@@ -48,7 +45,7 @@ MAIL_FROM	Remitente que se muestra
 
 # Autenticación
 El usuario se registra con POST /api/sessions/register (contraseña hasheada con bcrypt).
-Hace login con POST /api/sessions/login: Passport valida las credenciales (email + password), se genera un JWT y se guarda en una cookie httpOnly llamada currentUser.
+Hace login con POST /api/sessions/login: Passport valida las credenciales (email ), se genera un JWT y se guarda en una cookie httpOnly llamada currentUser.
 El middleware auth lee la cookie, verifica el JWT y carga req.user. Si el token falta o es inválido, la request se trata como anónima.
 El middleware authorizeRoles(...) responde 401 si no hay usuario autenticado y 403 si el rol no está permitido.
 POST /api/sessions/logout elimina la cookie.
@@ -80,7 +77,7 @@ POST /api/sessions/logout elimina la cookie.
 {
   "nombre": "Juan Pérez",
   "email": "juan@example.com",
-  "password": "123456"
+
 }
 ```
 

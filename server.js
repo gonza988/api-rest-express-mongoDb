@@ -4,12 +4,12 @@ require("dotenv").config();
 const app = require("./src/app");
 const connectDB = require("./src/config/db");
 
-const PORT= process.env.PORT || 3000;
+const PORT=process.env.PORT || 3000;
 
 const start= async()=>{
      await connectDB();
 
-     app.listen(env.PORT,()=>{
+     app.listen(process.env.PORT,()=>{
         console.log(`servidor escuchado en http://localhost:${PORT}`)
      })
 };
