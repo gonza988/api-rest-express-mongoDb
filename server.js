@@ -1,15 +1,19 @@
+require("dotenv").config({ quiet: true });
+const app = require("./app");
+const connectDB = require("./config/db");
 
-require("dotenv").config();
-import app from "./app.js";
-import connectDB from "./config/db.js";
+const PORT = Number(process.env.PORT) || 3000;
 
-const PORT=process.env.PORT || 3000;
-
-const start= async()=>{
-     await connectDB();
-
-     app.listen(process.env.PORT,()=>{
-        console.log(`servidor escuchado en http://localhost:${PORT}`)
-     })
+const start = async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`Servidor escuchando en http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error("No se pudo iniciar el servidor:", error.message);
+    process.exit(1);
+  }
 };
+
 start();

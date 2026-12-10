@@ -1,13 +1,14 @@
+
+
 const mongoose = require("mongoose");
 
-const connectDB = async () =>{
-    try{
-        await mongoose.connect(process.env.MONGODB_URI);
-        console.log("base de datos conectada correctamente")
-    }catch(error){
-    console.error("Error al conectar la base de datos", error.message);
-    process.exit(1);
-    }
+const DEFAULT_MONGODB_URI = "mongodb://127.0.0.1:27017/eventify";
+
+const connectDB = async (uri = process.env.MONGODB_URI || DEFAULT_MONGODB_URI) => {
+  await mongoose.connect(uri);
+  console.log("Base de datos conectada correctamente");
+  return mongoose.connection;
 };
 
 module.exports = connectDB;
+module.exports.DEFAULT_MONGODB_URI = DEFAULT_MONGODB_URI;

@@ -1,6 +1,4 @@
-# EVENTIFY API
-API rest para la gestion de eventos y usuarios, desarollada con Node.js y Express siguendo una arquitectura en capas.
-routes → controllers → services → repositories → dao → models
+
 
 # DESCRIPCION
 Para poner en funcionamiento esta aplicacion debemos poner en funcionamiento primero  

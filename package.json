@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "API rest para la gestion de eventos, incripciones(tickes) y usuarios, desarollada con Node.js y Express siguendo una arquitectura en capas.\r routes → controllers → services → repositories → dao → models",
   "main": "app.js",
+  "type": "module",
   "scripts": {
     "test": "node --test tests/",
     "start": "node server.js"
