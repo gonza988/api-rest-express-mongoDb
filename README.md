@@ -40,7 +40,7 @@ MAIL_FROM	Remitente que se muestra
 ├── domain/                 # Reglas de negocio y constantes de eventos
 ├── models/                 # Esquemas de Mongoose (User, Event, Ticket)
 ├── middlewares/            # Autenticación y autorización por rol
-└── utils/                  # Helpers (hash, jwt, errores, normalización)
+                  
 
 
 # Autenticación

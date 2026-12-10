@@ -4,7 +4,7 @@
   "description": "API rest para la gestion de eventos, incripciones(tickes) y usuarios, desarollada con Node.js y Express siguendo una arquitectura en capas.\r routes → controllers → services → repositories → dao → models",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test tests/",
     "start": "node server.js"
   },
   "repository": {
